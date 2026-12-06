@@ -1,0 +1,6 @@
+mutation($userId: ID!) {
+  createTrip(input: {userId: $userId, title: "Поездка GraphQL", startsOn: "2027-04-01", endsOn: "2027-04-10", budgetAmount: "15000.25", currency: "RUB", timeZone: "Europe/Moscow"}) {
+    trip { id title startsOn endsOn budgetAmount }
+    errors
+  }
+}

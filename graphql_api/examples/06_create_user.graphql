@@ -1,0 +1,6 @@
+mutation($email: String!) {
+  createUser(input: {name: "Demo", email: $email, interests: "museums", bio: "Люблю путешествия"}) {
+    user { id name email }
+    errors
+  }
+}

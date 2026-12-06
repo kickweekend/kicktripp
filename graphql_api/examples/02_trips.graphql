@@ -1,0 +1,1 @@
+{ trips(size: 5) { id title startsOn endsOn currency budgetAmount } }

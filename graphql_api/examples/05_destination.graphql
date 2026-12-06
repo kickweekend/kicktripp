@@ -1,0 +1,1 @@
+query($id: ID!) { destination(id: $id) { id city country description trip { id title } } }

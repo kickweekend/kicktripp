@@ -1,0 +1,9 @@
+query {
+  trips(size: 5) {
+    id title budgetAmount spentAmount remainingAmount currency
+    user { name email }
+    destinations(size: 5) { id city country description places { id name } }
+    activities { id title startsAt place { name } }
+    expenses { id title amount currency }
+  }
+}

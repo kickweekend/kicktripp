@@ -1,0 +1,6 @@
+mutation($tripId: ID!) {
+  createDestination(input: {tripId: $tripId, country: "Japan", city: "Osaka", arrivalOn: "2027-04-03", departureOn: "2027-04-05", description: "Прогулки по Осаке"}) {
+    destination { id city country trip { id title } }
+    errors
+  }
+}

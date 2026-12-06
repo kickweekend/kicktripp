@@ -1,0 +1,1 @@
+query($id: ID!) { trip(id: $id) { id title description user { name email } } }

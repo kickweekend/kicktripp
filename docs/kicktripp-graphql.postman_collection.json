@@ -1,0 +1,193 @@
+{
+  "info": {
+    "name": "kicktripp GraphQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Восемь запросов, без скриптов. Сначала проверьте ID в списках. После создания пользователя и поездки вручную измените user_id и trip_id в переменных коллекции. Для повторного создания пользователя измените email."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    },
+    {
+      "key": "trip_id",
+      "value": "1"
+    },
+    {
+      "key": "destination_id",
+      "value": "1"
+    },
+    {
+      "key": "email",
+      "value": "graphql-demo@example.test"
+    }
+  ],
+  "item": [
+    {
+      "name": "Проверка GraphQL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/graphql?query=%7B%20testField%20%7D"
+      }
+    },
+    {
+      "name": "Список поездок",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"{ trips(size: 5) { id title startsOn endsOn currency budgetAmount } }\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Поездка по ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($id: ID!) { trip(id: $id) { id title description user { name email } } }\",\n  \"variables\": {\n    \"id\": \"{{trip_id}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Поездки со связями и бюджетом",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query {\\n  trips(size: 5) {\\n    id title budgetAmount spentAmount remainingAmount currency\\n    user { name email }\\n    destinations(size: 5) { id city country description places { id name } }\\n    activities { id title startsAt place { name } }\\n    expenses { id title amount currency }\\n  }\\n}\",\n  \"variables\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Направление по ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query($id: ID!) { destination(id: $id) { id city country description trip { id title } } }\",\n  \"variables\": {\n    \"id\": \"{{destination_id}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Создать пользователя",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($email: String!) {\\n  createUser(input: {name: \\\"Demo\\\", email: $email, interests: \\\"museums\\\", bio: \\\"Люблю путешествия\\\"}) {\\n    user { id name email }\\n    errors\\n  }\\n}\",\n  \"variables\": {\n    \"email\": \"{{email}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Создать поездку",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($userId: ID!) {\\n  createTrip(input: {userId: $userId, title: \\\"Поездка GraphQL\\\", startsOn: \\\"2027-04-01\\\", endsOn: \\\"2027-04-10\\\", budgetAmount: \\\"15000.25\\\", currency: \\\"RUB\\\", timeZone: \\\"Europe/Moscow\\\"}) {\\n    trip { id title startsOn endsOn budgetAmount }\\n    errors\\n  }\\n}\",\n  \"variables\": {\n    \"userId\": \"{{user_id}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Добавить направление",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($tripId: ID!) {\\n  createDestination(input: {tripId: $tripId, country: \\\"Japan\\\", city: \\\"Osaka\\\", arrivalOn: \\\"2027-04-03\\\", departureOn: \\\"2027-04-05\\\", description: \\\"Прогулки по Осаке\\\"}) {\\n    destination { id city country trip { id title } }\\n    errors\\n  }\\n}\",\n  \"variables\": {\n    \"tripId\": \"{{trip_id}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
